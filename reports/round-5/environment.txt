@@ -1,0 +1,4 @@
+mysqld 8.4.13
+Hibernate ORM core version 7.4.18.Final
+using Java 25.0.2
+Docker VM 4 CPU

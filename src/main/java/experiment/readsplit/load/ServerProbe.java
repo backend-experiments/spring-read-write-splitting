@@ -16,7 +16,7 @@ public class ServerProbe {
 
   public ServerProbe(DatabaseProperties p) { this.p = p; }
 
-  // why: 복제가 ROW 형식이라 레플리카가 적용한 변경은 문장 이력에 쿼리로 남지 않는다. 레플리카의 SELECT 는 앱이 보낸 것이다
+  // why: 복제가 ROW 형식이라 레플리카가 적용한 변경은 문장 이력에 SELECT · INSERT 문으로 남지 않는다. 레플리카의 SELECT 는 앱이 보낸 것이다
   public Counts counts(DatabaseProperties.Node node, String schema) {
     statementHistory(node).requireNotFull(node);
     String sql = """

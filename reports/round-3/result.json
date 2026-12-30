@@ -1,0 +1,451 @@
+{
+  "id": 1,
+  "finishedAt": "2026-12-30T19:58:33.602868",
+  "params": {
+    "mode": "BOTH",
+    "concurrency": 32,
+    "durationSec": 30,
+    "readRatio": 0.8,
+    "scanRows": 20000,
+    "readSplitFirst": false
+  },
+  "poolSize": 40,
+  "results": [
+    {
+      "configuration": "단일 DB",
+      "elapsedMs": 30026,
+      "reads": 8631,
+      "writes": 2209,
+      "errors": 0,
+      "firstError": null,
+      "opsPerSec": 361.0,
+      "readLatency": {
+        "p50": 106.6,
+        "p95": 132.44,
+        "p99": 147.35,
+        "max": 211.69,
+        "curve": [
+          36.29,
+          106.6,
+          115.9,
+          125.93,
+          132.44,
+          147.35,
+          155.38,
+          181.38
+        ]
+      },
+      "writeLatency": {
+        "p50": 10.8,
+        "p95": 30.66,
+        "p99": 41.81,
+        "max": 94.69,
+        "curve": [
+          2.53,
+          10.8,
+          16.66,
+          24.53,
+          30.66,
+          41.81,
+          46.83,
+          77.65
+        ]
+      },
+      "appReadsOnSource": 8631,
+      "appReadsOnReplica": 0,
+      "source": {
+        "selects": 8631,
+        "inserts": 2209
+      },
+      "replica": {
+        "selects": 0,
+        "inserts": 0
+      },
+      "sourceHistory": {
+        "recorded": 71487,
+        "capacity": 200000
+      },
+      "replicaHistory": {
+        "recorded": 2529,
+        "capacity": 200000
+      },
+      "maxLagSec": 1,
+      "timeline": [
+        {
+          "sec": 0,
+          "ops": 399,
+          "writeP99": 67.39
+        },
+        {
+          "sec": 1,
+          "ops": 389,
+          "writeP99": 38.36
+        },
+        {
+          "sec": 2,
+          "ops": 382,
+          "writeP99": 33.59
+        },
+        {
+          "sec": 3,
+          "ops": 398,
+          "writeP99": 40.99
+        },
+        {
+          "sec": 4,
+          "ops": 374,
+          "writeP99": 29.67
+        },
+        {
+          "sec": 5,
+          "ops": 399,
+          "writeP99": 26.23
+        },
+        {
+          "sec": 6,
+          "ops": 379,
+          "writeP99": 40.89
+        },
+        {
+          "sec": 7,
+          "ops": 375,
+          "writeP99": 26.36
+        },
+        {
+          "sec": 8,
+          "ops": 387,
+          "writeP99": 41.81
+        },
+        {
+          "sec": 9,
+          "ops": 381,
+          "writeP99": 46.97
+        },
+        {
+          "sec": 10,
+          "ops": 375,
+          "writeP99": 34.78
+        },
+        {
+          "sec": 11,
+          "ops": 384,
+          "writeP99": 42.67
+        },
+        {
+          "sec": 12,
+          "ops": 346,
+          "writeP99": 46.14
+        },
+        {
+          "sec": 13,
+          "ops": 352,
+          "writeP99": 41.81
+        },
+        {
+          "sec": 14,
+          "ops": 357,
+          "writeP99": 43.21
+        },
+        {
+          "sec": 15,
+          "ops": 369,
+          "writeP99": 35.87
+        },
+        {
+          "sec": 16,
+          "ops": 367,
+          "writeP99": 44.42
+        },
+        {
+          "sec": 17,
+          "ops": 379,
+          "writeP99": 31.31
+        },
+        {
+          "sec": 18,
+          "ops": 351,
+          "writeP99": 34.2
+        },
+        {
+          "sec": 19,
+          "ops": 346,
+          "writeP99": 85.44
+        },
+        {
+          "sec": 20,
+          "ops": 355,
+          "writeP99": 40.72
+        },
+        {
+          "sec": 21,
+          "ops": 370,
+          "writeP99": 46.83
+        },
+        {
+          "sec": 22,
+          "ops": 348,
+          "writeP99": 77.65
+        },
+        {
+          "sec": 23,
+          "ops": 334,
+          "writeP99": 35.91
+        },
+        {
+          "sec": 24,
+          "ops": 328,
+          "writeP99": 42.42
+        },
+        {
+          "sec": 25,
+          "ops": 308,
+          "writeP99": 51.03
+        },
+        {
+          "sec": 26,
+          "ops": 300,
+          "writeP99": 40.34
+        },
+        {
+          "sec": 27,
+          "ops": 334,
+          "writeP99": 36.91
+        },
+        {
+          "sec": 28,
+          "ops": 320,
+          "writeP99": 94.69
+        },
+        {
+          "sec": 29,
+          "ops": 354,
+          "writeP99": 47.15
+        }
+      ]
+    },
+    {
+      "configuration": "읽기 분리",
+      "elapsedMs": 30288,
+      "reads": 9281,
+      "writes": 2425,
+      "errors": 0,
+      "firstError": null,
+      "opsPerSec": 386.5,
+      "readLatency": {
+        "p50": 101.64,
+        "p95": 123.9,
+        "p99": 138.7,
+        "max": 200.08,
+        "curve": [
+          24.03,
+          101.64,
+          108.46,
+          116.92,
+          123.9,
+          138.7,
+          147.06,
+          165.63
+        ]
+      },
+      "writeLatency": {
+        "p50": 2.83,
+        "p95": 4.97,
+        "p99": 6.87,
+        "max": 10.82,
+        "curve": [
+          1.66,
+          2.83,
+          3.45,
+          4.29,
+          4.97,
+          6.87,
+          8.79,
+          10.33
+        ]
+      },
+      "appReadsOnSource": 0,
+      "appReadsOnReplica": 9281,
+      "source": {
+        "selects": 0,
+        "inserts": 2425
+      },
+      "replica": {
+        "selects": 9281,
+        "inserts": 0
+      },
+      "sourceHistory": {
+        "recorded": 12234,
+        "capacity": 200000
+      },
+      "replicaHistory": {
+        "recorded": 67707,
+        "capacity": 200000
+      },
+      "maxLagSec": 9,
+      "timeline": [
+        {
+          "sec": 0,
+          "ops": 402,
+          "writeP99": 8.99
+        },
+        {
+          "sec": 1,
+          "ops": 378,
+          "writeP99": 7.02
+        },
+        {
+          "sec": 2,
+          "ops": 398,
+          "writeP99": 5.97
+        },
+        {
+          "sec": 3,
+          "ops": 426,
+          "writeP99": 6.12
+        },
+        {
+          "sec": 4,
+          "ops": 365,
+          "writeP99": 9.92
+        },
+        {
+          "sec": 5,
+          "ops": 397,
+          "writeP99": 6.8
+        },
+        {
+          "sec": 6,
+          "ops": 395,
+          "writeP99": 5.65
+        },
+        {
+          "sec": 7,
+          "ops": 388,
+          "writeP99": 5.84
+        },
+        {
+          "sec": 8,
+          "ops": 379,
+          "writeP99": 5.77
+        },
+        {
+          "sec": 9,
+          "ops": 415,
+          "writeP99": 7.95
+        },
+        {
+          "sec": 10,
+          "ops": 384,
+          "writeP99": 6.31
+        },
+        {
+          "sec": 11,
+          "ops": 397,
+          "writeP99": 4.71
+        },
+        {
+          "sec": 12,
+          "ops": 377,
+          "writeP99": 4.46
+        },
+        {
+          "sec": 13,
+          "ops": 410,
+          "writeP99": 5.03
+        },
+        {
+          "sec": 14,
+          "ops": 432,
+          "writeP99": 5.69
+        },
+        {
+          "sec": 15,
+          "ops": 419,
+          "writeP99": 5.79
+        },
+        {
+          "sec": 16,
+          "ops": 408,
+          "writeP99": 5.55
+        },
+        {
+          "sec": 17,
+          "ops": 428,
+          "writeP99": 5.26
+        },
+        {
+          "sec": 18,
+          "ops": 397,
+          "writeP99": 6.87
+        },
+        {
+          "sec": 19,
+          "ops": 375,
+          "writeP99": 7.13
+        },
+        {
+          "sec": 20,
+          "ops": 367,
+          "writeP99": 5.27
+        },
+        {
+          "sec": 21,
+          "ops": 377,
+          "writeP99": 7.3
+        },
+        {
+          "sec": 22,
+          "ops": 365,
+          "writeP99": 7.35
+        },
+        {
+          "sec": 23,
+          "ops": 343,
+          "writeP99": 9.88
+        },
+        {
+          "sec": 24,
+          "ops": 373,
+          "writeP99": 10.82
+        },
+        {
+          "sec": 25,
+          "ops": 377,
+          "writeP99": 4.65
+        },
+        {
+          "sec": 26,
+          "ops": 353,
+          "writeP99": 4.85
+        },
+        {
+          "sec": 27,
+          "ops": 376,
+          "writeP99": 5.38
+        },
+        {
+          "sec": 28,
+          "ops": 398,
+          "writeP99": 7.03
+        },
+        {
+          "sec": 29,
+          "ops": 407,
+          "writeP99": 6.06
+        }
+      ]
+    }
+  ],
+  "cpu": {
+    "단일 DB": {
+      "source": 94.4,
+      "replica": 2.9,
+      "samples": 14
+    },
+    "읽기 분리": {
+      "source": 3.5,
+      "replica": 98.5,
+      "samples": 14
+    }
+  }
+}

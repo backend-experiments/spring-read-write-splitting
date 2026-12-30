@@ -1,0 +1,33 @@
+ReadRoutingIntegrationSpec > 단일 DB 구성에서는 읽기 전용 트랜잭션도 소스에서 조회한다 PASSED
+ReadRoutingIntegrationSpec > 읽기 분리 구성에서 읽기 전용 트랜잭션은 레플리카에서 조회한다 PASSED
+ReadRoutingIntegrationSpec > 읽기 분리 구성에서도 쓰기 트랜잭션은 소스에 저장한다 PASSED
+ReadRoutingIntegrationSpec > 라우팅 데이터소스를 지연 커넥션 프록시로 감싸지 않으면 읽기 전용 트랜잭션도 소스에서 조회한다 PASSED
+ReadRoutingIntegrationSpec > 레플리카에 직접 쓰면 읽기 전용 오류가 발생한다 PASSED
+ReadRoutingIntegrationSpec > 단일 DB 구성에서는 부하 중 조회가 모두 소스에 도착한다 PASSED
+ReadRoutingIntegrationSpec > 읽기 분리 구성에서는 부하 중 조회가 모두 레플리카에 도착한다 PASSED
+ReadRoutingIntegrationSpec > 부하 중 앱에서 확인한 조회 서버와 서버에서 집계한 쿼리 수가 일치한다 PASSED
+ReplicationLagSpec > 복제가 지연되면 방금 저장한 행이 읽기 전용 트랜잭션에서 조회되지 않는다 PASSED
+ReplicationLagSpec > readOnly 를 지정하지 않은 트랜잭션에서는 방금 저장한 행이 바로 조회된다 PASSED
+ReplicationLagSpec > 지연 시간이 지나면 읽기 전용 트랜잭션에서도 저장한 행이 조회된다 PASSED
+ReplicaRoutingDataSourceSpec > 읽기 전용 트랜잭션이면 레플리카를 선택한다 PASSED
+ReplicaRoutingDataSourceSpec > 읽기 전용 트랜잭션이 아니면 소스를 선택한다 PASSED
+ConfigurationResultSpec > 조회가 소스에 #sourceSelects 건, 레플리카에 #replicaSelects 건 도착하면 레플리카 비율은 #share 이다 > 조회가 소스에 10 건, 레플리카에 0 건 도착하면 레플리카 비율은 0.0 이다 PASSED
+ConfigurationResultSpec > 조회가 소스에 #sourceSelects 건, 레플리카에 #replicaSelects 건 도착하면 레플리카 비율은 #share 이다 > 조회가 소스에 0 건, 레플리카에 10 건 도착하면 레플리카 비율은 1.0 이다 PASSED
+ConfigurationResultSpec > 조회가 소스에 #sourceSelects 건, 레플리카에 #replicaSelects 건 도착하면 레플리카 비율은 #share 이다 > 조회가 소스에 3 건, 레플리카에 7 건 도착하면 레플리카 비율은 0.7 이다 PASSED
+ConfigurationResultSpec > 조회가 모두 소스에 도착하면 판정에 소스를 적는다 PASSED
+ConfigurationResultSpec > 조회만 모두 레플리카에 도착하면 조회와 쓰기의 도착 서버를 각각 적는다 PASSED
+ConfigurationResultSpec > 조회 일부만 레플리카에 도착하면 레플리카 비율을 판정에 적는다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 동시 작업자 이(가) 0 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 동시 작업자 이(가) 257 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 실행 시간 이(가) 2 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 실행 시간 이(가) 301 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 조회 비율 이(가) -0.1 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 조회 비율 이(가) 1.1 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 집계 건수 이(가) 0 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > #field 이(가) #value 이면 부하를 시작하기 전에 예외가 발생한다 > 집계 건수 이(가) 200001 이면 부하를 시작하기 전에 예외가 발생한다 PASSED
+LoadParamsSpec > 기본값은 두 구성을 비교하는 설정이다 PASSED
+ServerProbeSpec > 문장 이력이 상한에 도달하면 집계하지 않고 예외가 발생한다 PASSED
+ServerProbeSpec > 문장 이력이 상한보다 적으면 집계할 수 있다 PASSED
+ReportHtmlSpec > 실행 시간이 눈금 간격의 배수가 아니어도 시간 그래프의 마지막 눈금은 실행 시간이다 PASSED
+BUILD SUCCESSFUL in 45s
+통과 31건, 실패 0건
