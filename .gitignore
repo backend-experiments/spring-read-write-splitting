@@ -1,0 +1,8 @@
+.gradle/
+build/
+runs/
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,22 @@
+# 소스 1대 + 레플리카 1대. GTID 기반 비동기 복제, 레플리카는 read_only
+# 서버마다 서로 다른 CPU 코어를 1개씩 고정한다. 같은 코어를 공유하면 레플리카의 조회 부하가 소스에 영향을 준다
+# 문장 이력은 30초 부하의 전체 문장보다 크게 둔다. 가득 차면 ServerProbe 가 측정을 실패로 처리한다
+name: spring-read-write-splitting
+services:
+  source:
+    image: mysql:8.4.13
+    container_name: read-split-source
+    cpuset: "0"
+    environment: { MYSQL_ROOT_PASSWORD: root, MYSQL_INITDB_SKIP_TZINFO: "1" }
+    command: --server-id=1 --log-bin=mysql-bin --gtid-mode=ON --enforce-gtid-consistency=ON --performance-schema-consumer-events-statements-history-long=ON --performance-schema-events-statements-history-long-size=200000 --performance-schema-max-sql-text-length=128 --performance-schema-max-digest-length=128
+    ports: ["127.0.0.1:3307:3306"]
+    volumes: ["./docker/source.sql:/docker-entrypoint-initdb.d/01-source.sql:ro"]
+
+  replica:
+    image: mysql:8.4.13
+    container_name: read-split-replica
+    cpuset: "1"
+    environment: { MYSQL_ROOT_PASSWORD: root, MYSQL_INITDB_SKIP_TZINFO: "1" }
+    command: --server-id=2 --relay-log=relay-bin --gtid-mode=ON --enforce-gtid-consistency=ON --read-only=ON --performance-schema-consumer-events-statements-history-long=ON --performance-schema-events-statements-history-long-size=200000 --performance-schema-max-sql-text-length=128 --performance-schema-max-digest-length=128
+    ports: ["127.0.0.1:3308:3306"]
+    volumes: ["./docker/replica.sql:/docker-entrypoint-initdb.d/01-replica.sql:ro"]

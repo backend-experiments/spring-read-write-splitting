@@ -1,0 +1,17 @@
+server:
+  port: 8080
+experiment:
+  db:
+    source: { host: localhost, port: 3307 }
+    replica: { host: localhost, port: 3308 }
+    username: app
+    password: app
+    admin-username: root   # 문장 이력 · 복제 상태 조회용
+    admin-password: root
+    pool-size: 40   # 기본 동시 작업자 32개보다 크게 둔다. 작으면 커넥션 대기 시간이 지연에 포함된다
+spring:
+  jpa:
+    open-in-view: false
+logging:
+  level:
+    root: INFO
