@@ -70,12 +70,16 @@ poll_progress() {
   for _ in 1 2 3; do curl -sf -m 5 "$API/api/progress" && return 0; sleep 1; done
   return 1
 }
+stage_of() { echo "$1" | sed -n 's/.*"stage":"\([^"]*\)".*/\1/p'; }
 while :; do
   PROGRESS=$(poll_progress) || { echo "[실패] 진행 상황을 3회 연속 조회하지 못했습니다." >&2; exit 1; }
   echo "$PROGRESS" | grep -q '"running":true' || break
-  STAGE=$(echo "$PROGRESS" | sed -n 's/.*"stage":"\([^"]*\)".*/\1/p')
+  STAGE=$(stage_of "$PROGRESS")
   if [ "$STAGE" = "단일 DB" ] || [ "$STAGE" = "읽기 분리" ]; then
     STATS=$(docker stats --no-stream --format '{{.Name}} {{.CPUPerc}}' read-split-source read-split-replica | tr -d '%')
+    # docker stats 는 약 2초 걸린다. 그동안 측정이 끝나거나 구성이 바뀌었으면 값을 기록하지 않는다
+    AFTER=$(poll_progress) || continue
+    [ "$(stage_of "$AFTER")" = "$STAGE" ] || continue
     printf '%s\t%s\t%s\n' "$STAGE" "$(echo "$STATS" | awk '$1=="read-split-source"{print $2}')" "$(echo "$STATS" | awk '$1=="read-split-replica"{print $2}')" >>"$OUT/cpu.tsv"
   else
     sleep 0.5

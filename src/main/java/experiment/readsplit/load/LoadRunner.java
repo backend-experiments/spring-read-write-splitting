@@ -83,6 +83,8 @@ public class LoadRunner {
       progress.set(new Progress(true, name, elapsed, params.durationSec(), ops$.get(), null));
       Thread.sleep(500);
     }
+    // why: 측정 시간이 끝난 뒤의 CPU 사용률이 측정값에 섞이지 않도록 단계를 구분한다
+    progress.set(new Progress(true, name + " 집계", params.durationSec(), params.durationSec(), ops$.get(), null));
     pool.shutdown();
     pool.awaitTermination(60, TimeUnit.SECONDS);
     long elapsedMs = (System.nanoTime() - start) / 1_000_000;

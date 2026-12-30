@@ -9,7 +9,7 @@ trap 'rm -rf "$COPY"' EXIT
 
 run() {  # 코드 위치 · 결과 파일
   (cd "$1" && ./gradlew test --rerun --console=plain 2>&1 || true) | grep -E ' (PASSED|FAILED)$|^[0-9]+ tests completed|^BUILD' >"$2" || true
-  printf '통과 %s건, 실패 %s건\n' "$(grep -c ' PASSED$' "$2" || true)" "$(grep -c '> .* FAILED$' "$2" || true)" | tee -a "$2"
+  printf '통과 %s건, 실패 %s건\n' "$(grep -c ' PASSED$' "$2" || true)" "$(grep -c '^[A-Za-z].* FAILED$' "$2" || true)" | tee -a "$2"
 }
 
 echo "현재 코드"
